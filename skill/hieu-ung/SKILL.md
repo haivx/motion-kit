@@ -11,7 +11,8 @@ Kho chung cho mọi dự án video: `github.com/haivx/motion-kit`. Skill này n�
 
 1. Dự án đã cài: `node_modules/motion-kit/` (import `motion-kit`).
 2. Chưa cài: `pnpm add github:haivx/motion-kit` (repo riêng tư nên máy cần quyền đọc GitHub), rồi `pnpm approve-builds` nếu pnpm hỏi về sharp.
-3. Đọc `DANH-MUC.md` trong kho: 20 hiệu ứng, video mẫu làm gì, hàm, nhãn `hop`, hợp với lời kiểu nào.
+3. Đọc `DANH-MUC.md` trong kho: hai bộ hiệu ứng (bộ 1 nhịp nhanh khoảng 1 giây, bộ 2 khoảng 1,5–2 giây và có phụ đề từng chữ chạy suốt video), video mẫu làm gì, hàm, nhãn `hop`, hợp với lời kiểu nào.
+4. Muốn thêm thư viện ngoài (Remotion, Satori, Lottie, GSAP…): đọc `docs/CONG-CU.md` trước. Đổi sang dựng bằng trình duyệt là quyết định của người dùng.
 
 ## Chọn
 
@@ -21,7 +22,8 @@ Kho chung cho mọi dự án video: `github.com/haivx/motion-kit`. Skill này n�
 
 ## Ngữ pháp (đo từ video mẫu)
 
-- Mỗi hiệu ứng 0,7–1,6 giây: bật nhanh (0,1–0,25 giây), giữ, trả về cảnh thường (`vaoGiuRa`).
+- Mỗi hiệu ứng 0,7–1,6 giây ở bộ 1, 1,5–2 giây ở bộ 2: bật nhanh (0,1–0,25 giây), giữ, trả về cảnh thường (`vaoGiuRa`).
+- Video dọc 9:16: gọi `HU.datKhung(1080, 1920)` một lần trước khi vẽ.
 - Neo vào một từ đang nói. Chữ trên hình thường chính là từ khoá.
 - Cảnh gốc giữ nguyên: hiệu ứng là lớp đặt lên rồi gỡ đi.
 - Video mẫu là tủ trưng bày (20 cái trong 20 giây). Video kể chuyện dùng thưa hơn nhiều; mức cụ thể do người dùng chọn cho từng kênh.
@@ -41,7 +43,7 @@ Loại hàm: `lop` trả `{ sau, truoc }` (nen + sau + nhân vật + truoc); `th
 
 ## Thử trước khi gắn
 
-`pnpm exec motion-kit-thu --nv <png> [--nen <ảnh>] [--font <ttf>] [--hop <kiểu>] [--chi a,b] [--video] [--ra <thư mục>]` → tờ thử (3 khung mỗi hiệu ứng) và video 720p. Mở tờ thử và nhìn thật trước khi đưa người dùng. Hỏi "ổn chưa", chỉnh tham số tới khi người dùng nói ổn, rồi ghi tham số đã duyệt vào luật của kênh.
+`pnpm exec motion-kit-thu --nv <png> [--nen <ảnh>] [--font <ttf>] [--hop <kiểu>] [--bo 1|2] [--doc] [--chi a,b] [--video] [--ra <thư mục>]` → tờ thử (3 khung mỗi hiệu ứng) và video 720p. Mở tờ thử và nhìn thật trước khi đưa người dùng. Hỏi "ổn chưa", chỉnh tham số tới khi người dùng nói ổn, rồi ghi tham số đã duyệt vào luật của kênh.
 
 ## Thêm hiệu ứng mới vào kho
 
