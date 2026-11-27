@@ -1,0 +1,27 @@
+{
+  "name": "motion-kit",
+  "version": "0.1.0",
+  "description": "Thư viện hiệu ứng chuyển động cho video dựng bằng code (SVG từng khung → sharp → ffmpeg), kèm skill cho Claude Code.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/hieu-ung.mjs",
+    "./hieu-ung": "./src/hieu-ung.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "motion-kit-thu": "./scripts/thu.mjs"
+  },
+  "files": ["src", "scripts", "skill", "DANH-MUC.md"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "thu": "node scripts/thu.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "opentype.js": "1.3.4",
+    "sharp": "0.35.5"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "pnpm": { "onlyBuiltDependencies": ["sharp"] }
+}
